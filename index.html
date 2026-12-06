@@ -1,0 +1,911 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Tadi Adventures | Character & Story Bible</title>
+
+<style>
+:root {
+    --paper: #f7f0e4;
+    --teal: #173b3d;
+    --gold: #d9a45d;
+    --earth: #8b4b28;
+    --line: #b9ad98;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--teal);
+    font-family: system-ui, Arial, sans-serif;
+    font-size: 18px;
+    line-height: 1.55;
+}
+
+header, main, footer {
+    max-width: 1200px;
+    margin: auto;
+    padding: 24px;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    border-bottom: 1px solid var(--line);
+}
+
+small {
+    color: var(--earth);
+    letter-spacing: .15em;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+h1 {
+    font-size: clamp(36px, 6vw, 70px);
+    line-height: 1.02;
+    margin: 18px 0;
+}
+
+h2 {
+    font-size: 24px;
+    line-height: 1.4;
+}
+
+main {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 36px;
+    align-items: center;
+    min-height: 70vh;
+}
+
+img {
+    width: 100%;
+    max-height: 75vh;
+    object-fit: contain;
+    background: transparent;
+}
+
+button, select {
+    background: var(--gold);
+    color: var(--teal);
+    border: 0;
+    padding: 12px 18px;
+    border-radius: 6px;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+button:hover {
+    filter: brightness(.95);
+}
+
+button:disabled {
+    opacity: .45;
+    cursor: default;
+}
+
+button:focus-visible,
+select:focus-visible {
+    outline: 3px solid #176b70;
+}
+
+nav {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 24px;
+}
+
+.speech {
+    border-left: 4px solid var(--gold);
+    padding: 12px 18px;
+    background: #e9dfce;
+    border-radius: 0 8px 8px 0;
+}
+
+footer {
+    font-size: 14px;
+    color: #52615d;
+    border-top: 1px solid var(--line);
+}
+
+#intro {
+    position: fixed;
+    inset: 0;
+    background: #faf5ed;
+    z-index: 10;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    padding: 24px;
+    overflow-y: auto;
+}
+
+#intro[hidden] {
+    display: none;
+}
+
+#stage {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 40px;
+    max-width: 1100px;
+    width: 100%;
+    margin: auto;
+}
+
+#actor {
+    width: 100%;
+    height: 65vh;
+    object-fit: contain;
+    mix-blend-mode: multiply;
+}
+
+#welcome h1 {
+    font-size: clamp(35px, 6vw, 75px);
+}
+
+#intro nav {
+    justify-content: flex-end;
+}
+
+#art {
+    max-height: 75vh;
+}
+
+#art.character {
+    mix-blend-mode: multiply;
+}
+
+#discover:not(:empty) {
+    margin: 18px 0;
+}
+
+#discover details {
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 14px;
+    margin: 10px 0;
+    background: #fff9ef;
+}
+
+#discover summary {
+    cursor: pointer;
+    font-weight: 700;
+}
+
+#discover details p {
+    margin: 12px 0 4px;
+}
+
+#discover a {
+    color: #176b70;
+    font-size: 14px;
+}
+
+#discover fieldset {
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    margin: 12px 0;
+    padding: 12px;
+}
+
+#discover label {
+    display: block;
+    font-size: 15px;
+    padding: 5px 0;
+    cursor: pointer;
+}
+
+#discover legend {
+    font-weight: 700;
+    font-size: 16px;
+}
+
+.correct {
+    color: #267047;
+    font-weight: bold;
+}
+
+.incorrect {
+    color: #a24b32;
+}
+
+.progress {
+    height: 4px;
+    background: #e4d8c4;
+}
+
+#progressBar {
+    height: 100%;
+    background: var(--teal);
+    transition: width .3s;
+}
+
+#chapterCount {
+    font-size: 13px;
+    color: var(--earth);
+}
+
+#imageNote {
+    font-size: 13px;
+    color: #52615d;
+    text-align: center;
+}
+
+@media(max-width: 700px) {
+    main {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    header {
+        flex-wrap: wrap;
+    }
+
+    select {
+        max-width: 100%;
+        width: 100%;
+    }
+
+    #stage {
+        grid-template-columns: 1fr;
+        gap: 12px;
+        text-align: center;
+    }
+
+    #actor {
+        height: 40vh;
+    }
+
+    #welcome p {
+        font-size: 16px;
+    }
+
+    #welcome h1 {
+        margin: 8px 0;
+    }
+
+    #intro nav {
+        justify-content: center;
+    }
+
+    #art {
+        max-height: 55vh;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    * {
+        transition: none !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- WELCOME PAGE -->
+
+<section id="intro" aria-label="Welcome to Tadi Adventures">
+
+    <small>TADI ADVENTURES / CHARACTER & STORY BIBLE</small>
+
+    <div id="stage">
+
+        <img
+            id="actor"
+            src="images/tadi.png"
+            alt="Original illustration of Tadi"
+        >
+
+        <div id="welcome">
+
+            <small>HELLO, ADVENTURER!</small>
+
+            <h1>Hey! I'm Tadi.</h1>
+
+            <p>
+                I'm curious, I love exploring, and somehow
+                I always find myself in the middle of a mystery.
+            </p>
+
+            <p>
+                Come on! Let me introduce you to my world.
+            </p>
+
+            <button id="enter">
+                Enter my world →
+            </button>
+
+        </div>
+    </div>
+
+    <small>EVERY PLACE HAS A STORY.</small>
+
+</section>
+
+<!-- HEADER -->
+
+<header>
+
+    <strong>TADI / CHARACTER BIBLE</strong>
+
+    <button id="replay">Welcome page</button>
+
+    <select id="jump" aria-label="Choose chapter"></select>
+
+</header>
+
+<div class="progress">
+    <div id="progressBar"></div>
+</div>
+
+<!-- MAIN CHARACTER BIBLE -->
+
+<main>
+
+    <section>
+
+        <small id="k"></small>
+
+        <h1 id="t"></h1>
+
+        <h2 id="l"></h2>
+
+        <p id="b"></p>
+
+        <div id="discover"></div>
+
+        <div class="speech">
+
+            <small>TADI SAYS</small>
+
+            <p id="speech"></p>
+
+        </div>
+
+        <nav>
+
+            <button id="prev">← Previous</button>
+
+            <button id="next">Next chapter →</button>
+
+        </nav>
+
+        <p id="chapterCount"></p>
+
+    </section>
+
+    <section>
+
+        <img
+            id="art"
+            alt="Original Tadi Adventures comic artwork"
+        >
+
+        <p id="imageNote"></p>
+
+    </section>
+
+</main>
+
+<footer>
+    Tadi Adventures • Character & Story Bible • Publisher Review Edition
+</footer>
+
+<script>
+
+const pages = [
+
+    {
+        k: "01 / CHARACTER BIBLE",
+        t: "Meet Tadi",
+        l: "Curious. Courageous. Always asking questions.",
+        b: "Tadi is observant, determined and willing to act when something feels wrong. Her curiosity is both her strength and a source of risk. Her investigative instincts and resourcefulness lead her into extraordinary adventures.",
+        img: "images/tadi.png",
+        character: true,
+        speech: "I always have another question."
+    },
+
+    {
+        k: "02 / CHARACTER BIBLE",
+        t: "Meet Kg",
+        l: "A trusted friend and fellow adventurer.",
+        b: "Kg shares Tadi's adventures and contributes his own perspective to their investigations. His interest in animals complements Tadi's curiosity. Their friendship anchors the series as new allies and local guides enter each story.",
+        img: "images/kg.png",
+        character: true,
+        speech: "Meet my friend Kg!"
+    },
+
+    {
+        k: "03 / FRIENDSHIP",
+        t: "Better together",
+        l: "Two friends. Different perspectives.",
+        b: "Tadi and Kg investigate together, face setbacks and rely on each other. Their friendship gives the mysteries an emotional centre and reminds readers that courage is not always something we discover alone.",
+        img: "images/tadi-kg.jpg",
+        speech: "Adventures are better together."
+    },
+
+    {
+        k: "04 / ISSUE ONE",
+        t: "The Mystery of Tsodilo Hills",
+        l: "Some secrets are worth protecting.",
+        b: "What begins as a school heritage assignment leads Tadi and Kg into Botswana's Tsodilo Hills. Ancient rock paintings, mysterious clues and a secret connected to African rhinoceroses draw them into a dangerous investigation. Their adventure explores heritage, wildlife conservation, courage and friendship.",
+        img: "images/tsodilo-cover.jpg",
+        speech: "What secrets are hidden in the hills?"
+    },
+
+    {
+        k: "05 / DID YOU KNOW?",
+        t: "Discover Tsodilo Hills",
+        l: "Botswana — The Louvre of the Desert",
+        b: "The places behind my adventures really exist! Tap each discovery to learn more.",
+        img: "images/tsodilo-art.jpg",
+        speech: "The hills have stories that go far beyond our adventure!",
+
+        facts: [
+
+            [
+                "An ancient outdoor art gallery",
+                "Tsodilo Hills contains more than 4,500 rock paintings and is known as the Louvre of the Desert."
+            ],
+
+            [
+                "100,000 years of history",
+                "Archaeological evidence records human activity and environmental change spanning at least 100,000 years."
+            ],
+
+            [
+                "A World Heritage treasure",
+                "Tsodilo was inscribed on the UNESCO World Heritage List in 2001."
+            ],
+
+            [
+                "Sacred hills",
+                "Local communities regard Tsodilo as a place of deep spiritual significance."
+            ]
+
+        ],
+
+        source: "https://whc.unesco.org/en/list/1021/"
+    },
+
+    {
+        k: "06 / ISSUE TWO",
+        t: "The Guardians of Robben Island",
+        l: "Every hero has a choice.",
+        b: "A Cape Town adventure connects Tadi and Kg with heritage, wildlife and contemporary social challenges. Their journey introduces new characters and explores friendship, responsibility and courage against the backdrop of South Africa's remarkable history.",
+        img: "images/robben-cover.jpg",
+        speech: "Come with us to Cape Town!"
+    },
+
+    {
+        k: "07 / DID YOU KNOW?",
+        t: "Discover Robben Island",
+        l: "South Africa — A symbol of freedom",
+        b: "Robben Island holds powerful stories about South Africa's past. Discover the real history behind our adventure.",
+        img: "images/robben-art.jpg",
+        speech: "Every place has a history worth remembering.",
+
+        facts: [
+
+            [
+                "Nelson Mandela's story",
+                "Nelson Mandela spent 18 of his 27 years of imprisonment on Robben Island."
+            ],
+
+            [
+                "What's in a name?",
+                "Robben Island takes its name from the Dutch word for seals."
+            ],
+
+            [
+                "A symbol of freedom",
+                "Robben Island became a UNESCO World Heritage Site in 1999."
+            ],
+
+            [
+                "An island with many stories",
+                "Throughout its history, the island has served as a prison, hospital and military base."
+            ]
+
+        ],
+
+        source: "https://whc.unesco.org/en/list/916/"
+    },
+
+    {
+        k: "08 / ADVENTURE CHALLENGE",
+        t: "Think like Tadi!",
+        l: "How much did you discover?",
+        b: "Test your knowledge of the real places behind Tadi's adventures.",
+        img: "images/tadi.png",
+        character: true,
+        speech: "Let's see what you've learned!",
+        quiz: true
+    },
+
+    {
+        k: "09 / CHARACTER DEVELOPMENT",
+        t: "Adventure with consequences",
+        l: "Courage means making difficult choices.",
+        b: "Tadi's adventures explore the importance of taking responsibility, protecting others and standing up against wrongdoing. Her experiences give readers opportunities to reflect on their own choices.",
+        img: "images/action.jpg",
+        speech: "Doing the right thing isn't always easy."
+    },
+
+    {
+        k: "10 / STORY UNIVERSE",
+        t: "A new place. A new mystery.",
+        l: "Every destination opens a different story.",
+        b: "Tadi Adventures brings together familiar characters, new friendships, African landscapes and meaningful mysteries. Each adventure offers another opportunity to explore the world through Tadi's eyes.",
+        img: "images/adventure.jpg",
+        speech: "Where should we go next?"
+    },
+
+    {
+        k: "11 / PUBLISHING INVITATION",
+        t: "Until the next adventure...",
+        l: "Two adventures. One growing universe.",
+        b: "Tadi Adventures seeks a publishing partner who shares its passion for African storytelling, compelling characters and meaningful adventures. Together, we can introduce Tadi and her world to a new generation of readers.",
+        img: "images/tadi.png",
+        character: true,
+        speech: "Will you help us share our stories?"
+    }
+
+];
+
+const questions = [
+
+    {
+        question: "Which country is home to Tsodilo Hills?",
+        options: ["Botswana", "Namibia", "South Africa"],
+        correct: 0
+    },
+
+    {
+        question: "What is Tsodilo famous for?",
+        options: ["Castles", "Ancient rock paintings", "Waterfalls"],
+        correct: 1
+    },
+
+    {
+        question: "Who was imprisoned on Robben Island?",
+        options: ["Nelson Mandela", "Albert Einstein", "William Shakespeare"],
+        correct: 0
+    },
+
+    {
+        question: "What does Robben Island symbolise?",
+        options: ["Space exploration", "Freedom and democracy", "Industrial development"],
+        correct: 1
+    }
+
+];
+
+let currentPage = 0;
+
+const $ = id => document.getElementById(id);
+
+// BUILD CHAPTER NAVIGATION
+
+pages.forEach((page, index) => {
+
+    const option = document.createElement("option");
+
+    option.value = index;
+
+    option.textContent =
+        (index + 1) + " — " + page.t;
+
+    $("jump").appendChild(option);
+
+});
+
+// HERITAGE DISCOVERIES
+
+function renderDiscoveries(page) {
+
+    const container = $("discover");
+
+    container.replaceChildren();
+
+    if (page.facts) {
+
+        page.facts.forEach(([question, answer]) => {
+
+            const details = document.createElement("details");
+
+            const summary = document.createElement("summary");
+
+            const paragraph = document.createElement("p");
+
+            summary.textContent = question;
+
+            paragraph.textContent = answer;
+
+            details.append(summary, paragraph);
+
+            container.appendChild(details);
+
+        });
+
+        const link = document.createElement("a");
+
+        link.href = page.source;
+
+        link.target = "_blank";
+
+        link.rel = "noopener noreferrer";
+
+        link.textContent =
+            "Explore the UNESCO heritage record ↗";
+
+        container.appendChild(link);
+
+    }
+
+    if (page.quiz) {
+
+        renderQuiz(container);
+
+    }
+
+}
+
+// INTERACTIVE QUIZ
+
+function renderQuiz(container) {
+
+    const answers = {};
+
+    const score = document.createElement("h2");
+
+    score.setAttribute("aria-live", "polite");
+
+    score.textContent = "0 / 4 discoveries";
+
+    questions.forEach((item, index) => {
+
+        const field = document.createElement("fieldset");
+
+        const legend = document.createElement("legend");
+
+        const feedback = document.createElement("p");
+
+        legend.textContent =
+            (index + 1) + ". " + item.question;
+
+        field.appendChild(legend);
+
+        item.options.forEach((option, optionIndex) => {
+
+            const label = document.createElement("label");
+
+            const radio = document.createElement("input");
+
+            radio.type = "radio";
+
+            radio.name = "question" + index;
+
+            radio.addEventListener("change", () => {
+
+                const correct = optionIndex === item.correct;
+
+                answers[index] = correct;
+
+                feedback.textContent = correct
+                    ? "Correct! Great discovery."
+                    : "Not quite. Try again!";
+
+                feedback.className = correct
+                    ? "correct"
+                    : "incorrect";
+
+                const total =
+                    Object.values(answers).filter(Boolean).length;
+
+                score.textContent =
+                    total + " / 4 discoveries";
+
+                if (total === questions.length) {
+
+                    score.textContent =
+                        "4 / 4 — Well done, adventurer!";
+
+                }
+
+            });
+
+            label.append(
+                radio,
+                document.createTextNode(" " + option)
+            );
+
+            field.appendChild(label);
+
+        });
+
+        feedback.setAttribute("aria-live", "polite");
+
+        field.appendChild(feedback);
+
+        container.appendChild(field);
+
+    });
+
+    container.appendChild(score);
+
+    const reset = document.createElement("button");
+
+    reset.textContent = "Play again";
+
+    reset.onclick = () => {
+
+        container.replaceChildren();
+
+        renderQuiz(container);
+
+    };
+
+    container.appendChild(reset);
+
+}
+
+// DISPLAY CURRENT CHAPTER
+
+function showPage(scroll = true) {
+
+    const page = pages[currentPage];
+
+    $("k").textContent = page.k;
+
+    $("t").textContent = page.t;
+
+    $("l").textContent = page.l;
+
+    $("b").textContent = page.b;
+
+    $("speech").textContent = page.speech;
+
+    $("art").hidden = false;
+
+    $("imageNote").textContent = "";
+
+    $("art").className =
+        page.character ? "character" : "";
+
+    $("art").src = page.img;
+
+    $("jump").value = currentPage;
+
+    $("prev").disabled = currentPage === 0;
+
+    $("next").textContent =
+        currentPage === pages.length - 1
+        ? "Start again ↻"
+        : "Next chapter →";
+
+    $("chapterCount").textContent =
+        "Chapter " + (currentPage + 1) +
+        " of " + pages.length;
+
+    $("progressBar").style.width =
+        ((currentPage + 1) / pages.length * 100) + "%";
+
+    renderDiscoveries(page);
+
+    if (scroll) {
+
+        window.scrollTo({
+            top: 0,
+            behavior: "auto"
+        });
+
+    }
+
+}
+
+// HANDLE MISSING ORIGINAL ARTWORK
+
+$("art").addEventListener("error", () => {
+
+    $("art").hidden = true;
+
+    $("imageNote").textContent =
+        "Original artwork not available.";
+
+});
+
+$("actor").addEventListener("error", () => {
+
+    $("actor").hidden = true;
+
+});
+
+// NAVIGATION
+
+$("jump").onchange = event => {
+
+    currentPage = Number(event.target.value);
+
+    showPage();
+
+};
+
+$("prev").onclick = () => {
+
+    currentPage = Math.max(0, currentPage - 1);
+
+    showPage();
+
+};
+
+$("next").onclick = () => {
+
+    currentPage = (currentPage + 1) % pages.length;
+
+    showPage();
+
+};
+
+$("enter").onclick = () => {
+
+    $("intro").hidden = true;
+
+    showPage();
+
+};
+
+$("replay").onclick = () => {
+
+    $("intro").hidden = false;
+
+};
+
+// KEYBOARD NAVIGATION
+
+document.addEventListener("keydown", event => {
+
+    if (!$("intro").hidden) return;
+
+    if (["INPUT", "SELECT", "BUTTON", "TEXTAREA", "SUMMARY"]
+        .includes(document.activeElement.tagName)) return;
+
+    if (event.key === "ArrowRight") {
+
+        currentPage = (currentPage + 1) % pages.length;
+
+        showPage();
+
+    }
+
+    if (event.key === "ArrowLeft") {
+
+        currentPage = Math.max(0, currentPage - 1);
+
+        showPage();
+
+    }
+
+});
+
+showPage(false);
+
+</script>
+
+</body>
+</html>

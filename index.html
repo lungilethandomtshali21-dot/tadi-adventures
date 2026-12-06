@@ -770,6 +770,21 @@ function loadOriginalImage(element, path, onMissing) {
 
     const filename = path.split("/").pop();
 
+    element.onload = null;
+    element.onerror = null;
+
+    element.hidden = false;
+    element.style.display = "block";
+    element.style.visibility = "visible";
+    element.style.opacity = "1";
+
+    element.src =
+        "https://lungilethandomtshali21-dot.github.io/tadi-adventures/"
+        + filename;
+
+}
+    const filename = path.split("/").pop();
+
     const candidates = [
         "./" + filename,
         "./images/" + filename

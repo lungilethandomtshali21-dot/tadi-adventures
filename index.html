@@ -8,6 +8,7 @@
 <title>Tadi Adventures | Character & Story Bible</title>
 
 <style>
+
 :root {
     --paper: #f7f0e4;
     --teal: #173b3d;
@@ -157,10 +158,6 @@ footer {
     font-size: clamp(35px, 6vw, 75px);
 }
 
-#intro nav {
-    justify-content: flex-end;
-}
-
 #art {
     max-height: 75vh;
 }
@@ -246,6 +243,7 @@ footer {
 }
 
 @media(max-width: 700px) {
+
     main {
         grid-template-columns: 1fr;
         gap: 20px;
@@ -278,13 +276,10 @@ footer {
         margin: 8px 0;
     }
 
-    #intro nav {
-        justify-content: center;
-    }
-
     #art {
         max-height: 55vh;
     }
+
 }
 
 @media(prefers-reduced-motion: reduce) {
@@ -292,6 +287,7 @@ footer {
         transition: none !important;
     }
 }
+
 </style>
 </head>
 
@@ -307,7 +303,7 @@ footer {
 
         <img
             id="actor"
-            src="images/tadi.png"
+            src="./tadi.png"
             alt="Original illustration of Tadi"
         >
 
@@ -331,6 +327,7 @@ footer {
             </button>
 
         </div>
+
     </div>
 
     <small>EVERY PLACE HAS A STORY.</small>
@@ -415,7 +412,7 @@ const pages = [
         t: "Meet Tadi",
         l: "Curious. Courageous. Always asking questions.",
         b: "Tadi is observant, determined and willing to act when something feels wrong. Her curiosity is both her strength and a source of risk. Her investigative instincts and resourcefulness lead her into extraordinary adventures.",
-        img: "images/tadi.png",
+        img: "./tadi.png",
         character: true,
         speech: "I always have another question."
     },
@@ -425,7 +422,7 @@ const pages = [
         t: "Meet Kg",
         l: "A trusted friend and fellow adventurer.",
         b: "Kg shares Tadi's adventures and contributes his own perspective to their investigations. His interest in animals complements Tadi's curiosity. Their friendship anchors the series as new allies and local guides enter each story.",
-        img: "images/kg.png",
+        img: "./kg.png",
         character: true,
         speech: "Meet my friend Kg!"
     },
@@ -435,7 +432,7 @@ const pages = [
         t: "Better together",
         l: "Two friends. Different perspectives.",
         b: "Tadi and Kg investigate together, face setbacks and rely on each other. Their friendship gives the mysteries an emotional centre and reminds readers that courage is not always something we discover alone.",
-        img: "images/tadi-kg.jpg",
+        img: "./tadi-kg.jpg",
         speech: "Adventures are better together."
     },
 
@@ -444,7 +441,7 @@ const pages = [
         t: "The Mystery of Tsodilo Hills",
         l: "Some secrets are worth protecting.",
         b: "What begins as a school heritage assignment leads Tadi and Kg into Botswana's Tsodilo Hills. Ancient rock paintings, mysterious clues and a secret connected to African rhinoceroses draw them into a dangerous investigation. Their adventure explores heritage, wildlife conservation, courage and friendship.",
-        img: "images/tsodilo-cover.jpg",
+        img: "./tsodilo-cover.jpg",
         speech: "What secrets are hidden in the hills?"
     },
 
@@ -453,7 +450,7 @@ const pages = [
         t: "Discover Tsodilo Hills",
         l: "Botswana — The Louvre of the Desert",
         b: "The places behind my adventures really exist! Tap each discovery to learn more.",
-        img: "images/tsodilo-art.jpg",
+        img: "./tsodilo-art.jpg",
         speech: "The hills have stories that go far beyond our adventure!",
 
         facts: [
@@ -488,7 +485,7 @@ const pages = [
         t: "The Guardians of Robben Island",
         l: "Every hero has a choice.",
         b: "A Cape Town adventure connects Tadi and Kg with heritage, wildlife and contemporary social challenges. Their journey introduces new characters and explores friendship, responsibility and courage against the backdrop of South Africa's remarkable history.",
-        img: "images/robben-cover.jpg",
+        img: "./robben-cover.jpg",
         speech: "Come with us to Cape Town!"
     },
 
@@ -497,7 +494,7 @@ const pages = [
         t: "Discover Robben Island",
         l: "South Africa — A symbol of freedom",
         b: "Robben Island holds powerful stories about South Africa's past. Discover the real history behind our adventure.",
-        img: "images/robben-art.jpg",
+        img: "./robben-art.jpg",
         speech: "Every place has a history worth remembering.",
 
         facts: [
@@ -532,7 +529,7 @@ const pages = [
         t: "Think like Tadi!",
         l: "How much did you discover?",
         b: "Test your knowledge of the real places behind Tadi's adventures.",
-        img: "images/tadi.png",
+        img: "./tadi.png",
         character: true,
         speech: "Let's see what you've learned!",
         quiz: true
@@ -543,7 +540,7 @@ const pages = [
         t: "Adventure with consequences",
         l: "Courage means making difficult choices.",
         b: "Tadi's adventures explore the importance of taking responsibility, protecting others and standing up against wrongdoing. Her experiences give readers opportunities to reflect on their own choices.",
-        img: "images/action.jpg",
+        img: "./action.jpg",
         speech: "Doing the right thing isn't always easy."
     },
 
@@ -552,7 +549,7 @@ const pages = [
         t: "A new place. A new mystery.",
         l: "Every destination opens a different story.",
         b: "Tadi Adventures brings together familiar characters, new friendships, African landscapes and meaningful mysteries. Each adventure offers another opportunity to explore the world through Tadi's eyes.",
-        img: "images/adventure.jpg",
+        img: "./adventure.jpg",
         speech: "Where should we go next?"
     },
 
@@ -561,7 +558,7 @@ const pages = [
         t: "Until the next adventure...",
         l: "Two adventures. One growing universe.",
         b: "Tadi Adventures seeks a publishing partner who shares its passion for African storytelling, compelling characters and meaningful adventures. Together, we can introduce Tadi and her world to a new generation of readers.",
-        img: "images/tadi.png",
+        img: "./tadi.png",
         character: true,
         speech: "Will you help us share our stories?"
     }
@@ -765,6 +762,57 @@ function renderQuiz(container) {
 
 }
 
+// ORIGINAL IMAGE LOADER
+// Checks the repository root first.
+// Falls back to the images folder if necessary.
+
+function loadOriginalImage(element, path, onMissing) {
+
+    const filename = path.split("/").pop();
+
+    const candidates = [
+        "./" + filename,
+        "./images/" + filename
+    ];
+
+    let attempt = 0;
+
+    element.hidden = false;
+
+    element.onload = () => {
+
+        element.hidden = false;
+
+        if (element.id === "art") {
+
+            $("imageNote").textContent = "";
+
+        }
+
+    };
+
+    element.onerror = () => {
+
+        attempt++;
+
+        if (attempt < candidates.length) {
+
+            element.src = candidates[attempt];
+
+        } else {
+
+            element.hidden = true;
+
+            if (onMissing) onMissing(filename);
+
+        }
+
+    };
+
+    element.src = candidates[0];
+
+}
+
 // DISPLAY CURRENT CHAPTER
 
 function showPage(scroll = true) {
@@ -781,14 +829,20 @@ function showPage(scroll = true) {
 
     $("speech").textContent = page.speech;
 
-    $("art").hidden = false;
-
     $("imageNote").textContent = "";
 
     $("art").className =
         page.character ? "character" : "";
 
-    $("art").src = page.img;
+    $("art").alt =
+        page.t + " — Original comic artwork";
+
+    loadOriginalImage($("art"), page.img, filename => {
+
+        $("imageNote").textContent =
+            "Artwork could not load: " + filename;
+
+    });
 
     $("jump").value = currentPage;
 
@@ -818,23 +872,6 @@ function showPage(scroll = true) {
     }
 
 }
-
-// HANDLE MISSING ORIGINAL ARTWORK
-
-$("art").addEventListener("error", () => {
-
-    $("art").hidden = true;
-
-    $("imageNote").textContent =
-        "Original artwork not available.";
-
-});
-
-$("actor").addEventListener("error", () => {
-
-    $("actor").hidden = true;
-
-});
 
 // NAVIGATION
 
@@ -902,6 +939,10 @@ document.addEventListener("keydown", event => {
     }
 
 });
+
+// INITIALISE WEBSITE
+
+loadOriginalImage($("actor"), "./tadi.png");
 
 showPage(false);
 
